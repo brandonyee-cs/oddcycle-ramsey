@@ -100,3 +100,22 @@ fidelity:
   divergences: >-
     None: the challenge statements and definitions are verbatim copies of the formal-conjectures declarations at
     commit 2ece0898 (category/AMS attributes omitted).
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Independent adversarial AI review (Claude subagent that had not seen the work); no human review"]
+  notes: "No human has read the Lean source line by line."
+
+alignment:
+  namespace: "Erdos554"
+  statements:
+    - source: "Bondy-Erdős / Erdős-Graham: n 2^k + 1 <= R_k(C_{2n+1})"
+      lean: "Erdos554.erdos_554.variants.lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Equal to the formal-conjectures declaration of the same name."
+    - source: "4n - 3 <= R(C_n; 3) for odd n >= 3"
+      lean: "Erdos556.erdos_556.variants.odd_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Equal to the formal-conjectures declaration of the same name."
