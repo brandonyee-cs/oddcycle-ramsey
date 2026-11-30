@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lower bounds for multicolour Ramsey numbers of odd cycles (Erdős Problems 554 and 556), in Lean 4"
+  description: >-
+    A Lean 4 / Mathlib formalization of the classical lower bounds n 2^k + 1 <= R_k(C_{2n+1}) for all n, k >= 1
+    (Bondy-Erdős, Erdős-Graham) and 4n - 3 <= R(C_n; 3) for odd n >= 3, stated exactly as
+    Erdos554.erdos_554.variants.lower_bound and Erdos556.erdos_556.variants.odd_lower_bound in
+    google-deepmind/formal-conjectures. The construction uses 2^(k-1) blocks of 2n vertices: edges inside a block
+    get one colour, and an edge between two blocks gets the colour of the first coordinate in which the block
+    indices differ, so every other colour class is bipartite. Because the Ramsey numbers are defined as infima,
+    the proof also formalizes the multicolour Ramsey theorem for cliques (bound (k+1)^(k m)) to show the
+    defining sets are nonempty. Only the standard axioms propext, Classical.choice and Quot.sound are used.
+  authors:
+    - "Brandon Yee"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brandon Yee"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05D10"]
+
+sources:
+  - title: "Ramsey numbers for cycles in graphs"
+    authors:
+      - "J. A. Bondy"
+      - "P. Erdős"
+    id: "doi:10.1016/0095-8956(73)90008-2"
+    type: "paper"
+    location: "J. Combin. Theory Ser. B 14 (1973), 46-54"
+    relationship: "formalizes"
+    note: "Lower bound construction for multicolour Ramsey numbers of odd cycles."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On partition theorems for finite graphs"
+    authors:
+      - "P. Erdős"
+      - "R. L. Graham"
+    type: "paper"
+    location: "Infinite and finite sets (Colloq., Keszthely, 1973), Colloq. Math. Soc. János Bolyai 10 (1975), 515-527"
+    relationship: "formalizes"
+    note: "The lower bound n 2^k + 1 <= R_k(C_{2n+1})."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problems 554 and 556"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/554"
+    type: "web page"
+    location: "https://www.erdosproblems.com/554 and https://www.erdosproblems.com/556"
+    relationship: "background"
+    note: "Problem statements."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/2ece089890530525e884784c41edb16a08e065e4/FormalConjectures/ErdosProblems/554.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean copies the definitions multicolourGraphRamsey, multicolourRamsey and IsEdgeColouring
+      (FormalConjecturesForMathlib) and the statements erdos_554.variants.lower_bound (554.lean) and
+      erdos_556.variants.odd_lower_bound (556.lean) verbatim; upstream they are sorry.
+
+status:
+  scope: >-
+    Complete for the two stated lower bounds. The matching upper bounds and the asymptotic results in the same
+    files are not formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos554.erdos_554.variants.lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos556.erdos_556.variants.odd_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.33.1 / Mathlib against formal-conjectures 2ece0898 for development; port to Lean v4.35.0 / Mathlib v4.35.0; lake comparator (Lean kernel, nanoda, con-ron) run locally"
+      prompting_notes: "The Lean proof was written by Claude Code. An independent Claude subagent that had not seen the work reviewed it adversarially (recompiled, re-typed the statements by hand, checked fidelity)."
+  spend_usd: "subscription-based usage"
+  notes: >-
+    The proof was produced by an AI agent and reviewed by AI reviewers; no human has read the Lean source line by
+    line. The responsible maintainer owns the submission and takes responsibility for the claim.
+
+fidelity:
+  divergences: >-
+    None: the challenge statements and definitions are verbatim copies of the formal-conjectures declarations at
+    commit 2ece0898 (category/AMS attributes omitted).
